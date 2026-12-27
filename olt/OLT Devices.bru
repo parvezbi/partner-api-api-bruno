@@ -19,8 +19,16 @@ settings {
   timeout: 0
 }
 
+docs {
+  # OLT Devices
+
+  Zone OLT list. pon_ports.used_ports counts distinct PONs (before colon), never ONU indexes. total/free are null when total ports are unknown. Rows carry managed/is_disabled and poll freshness.
+
+  Zone scope is server-side from the partner; a sent zone_id is ignored. Another zone's OLT is 404 with no data. PON = interface_name before colon (epon0/1), ONU = colon row under it (epon0/1:11); never mixed. Missing values are null (N/A), never fake 0/Unknown. All sample data is fictional.
+}
+
 example {
-  name: success-live
+  name: success-fictional
   
   request: {
     url: {{base_url}}/partner/olt/devices
@@ -30,15 +38,6 @@ example {
   
   response: {
     headers: {
-      date: Wed, 22 Jul 2026 09:04:44 GMT
-      server: Apache/2.4.66 (Debian)
-      cache-control: no-cache, private
-      x-ratelimit-limit: 200
-      x-ratelimit-remaining: 199
-      vary: Origin,Authorization
-      keep-alive: timeout=10, max=100
-      connection: Keep-Alive
-      transfer-encoding: chunked
       content-type: application/json
     }
   
@@ -50,51 +49,56 @@ example {
     body: {
       type: json
       content: '''
-        {
-          "results": {
-            "total_devices": 1,
-            "total_onu": 357,
-            "online_onu": 61,
-            "offline_onu": 296,
-            "overall_health_percentage": 17.09,
-            "overall_health_status": "poor",
-            "devices": [
-              {
-                "olt_device": {
-                  "id": 1,
-                  "name": "Shantiganj",
-                  "location": "Shantiganj, Sunamgonj",
-                  "ip_address": "172.27.2.2",
-                  "model": "P3600-08",
-                  "status": "Active",
-                  "zone": "38776",
-                  "created_at": "2026-05-10 12:20:32"
-                },
-                "summary": {
-                  "total_onu": 357,
-                  "online": 61,
-                  "offline": 296,
-                  "health_percentage": 17.09,
-                  "health_status": "poor"
-                },
-                "pon_ports": {
-                  "used_ports": 64,
-                  "total_ports": 8,
-                  "free_ports": 0
+{
+        "results": {
+                "total_devices": 1,
+                "total_onu": 30,
+                "online_onu": 28,
+                "offline_onu": 2,
+                "overall_health_percentage": 93.33,
+                "overall_health_status": "good",
+                "devices": [
+                        {
+                                "olt_device": {
+                                        "id": 11,
+                                        "name": "Example OLT A",
+                                        "location": "Example POP",
+                                        "ip_address": "192.0.2.11",
+                                        "model": null,
+                                        "status": "active",
+                                        "zone": "5",
+                                        "created_at": "2026-12-27 10:00:00"
+                                },
+                                "summary": {
+                                        "total_onu": 30,
+                                        "online": 28,
+                                        "offline": 2,
+                                        "health_percentage": 93.33,
+                                        "health_status": "good"
+                                },
+                                "pon_ports": {
+                                        "used_ports": 1,
+                                        "total_ports": 8,
+                                        "free_ports": 7
+                                },
+                                "managed": true,
+                                "is_disabled": false,
+                                "last_polled_at": "2026-12-27 15:00:00",
+                                "poll_age_seconds": 120
+                        }
+                ],
+                "filters": {
+                        "filter": "all",
+                        "search": null,
+                        "zone_id": "5"
                 }
-              }
-            ],
-            "filters": {
-              "filter": "all",
-              "search": null,
-              "zone_id": "38776"
-            }
-          },
-          "status": "success",
-          "error_type": "",
-          "message": "Network devices list fetched successfully."
-        }
+        },
+        "status": "success",
+        "error_type": "",
+        "message": "Network devices list fetched successfully."
+}
       '''
     }
   }
 }
+

@@ -19,8 +19,16 @@ settings {
   timeout: 0
 }
 
+docs {
+  # OLT Health Summary
+
+  Per-device and zone ONU health from stored rows, with poll freshness.
+
+  Zone scope is server-side from the partner; a sent zone_id is ignored. Another zone's OLT is 404 with no data. PON = interface_name before colon (epon0/1), ONU = colon row under it (epon0/1:11); never mixed. Missing values are null (N/A), never fake 0/Unknown. All sample data is fictional.
+}
+
 example {
-  name: success-live
+  name: success-fictional
   
   request: {
     url: {{base_url}}/partner/olt/health-summary
@@ -30,15 +38,6 @@ example {
   
   response: {
     headers: {
-      date: Mon, 20 Jul 2026 12:04:01 GMT
-      server: Apache/2.4.66 (Debian)
-      cache-control: no-cache, private
-      x-ratelimit-limit: 200
-      x-ratelimit-remaining: 198
-      vary: Origin,Authorization
-      keep-alive: timeout=10, max=100
-      connection: Keep-Alive
-      transfer-encoding: chunked
       content-type: application/json
     }
   
@@ -50,32 +49,37 @@ example {
     body: {
       type: json
       content: '''
-        {
-          "results": {
-            "total_olts": 1,
-            "devices": [
-              {
-                "id": 1,
-                "name": "Shantiganj",
-                "total_onu": 356,
-                "online": "275",
-                "offline": 81,
-                "health_percentage": 77.25
-              }
-            ],
-            "summary": {
-              "total_onu": 356,
-              "online": 275,
-              "offline": 81,
-              "health_percentage": 77.25,
-              "health_status": "good"
-            }
-          },
-          "status": "success",
-          "error_type": "",
-          "message": "OLT health summary fetched successfully."
-        }
+{
+        "results": {
+                "total_olts": 1,
+                "devices": [
+                        {
+                                "id": 11,
+                                "name": "Example OLT A",
+                                "total_onu": 30,
+                                "online": "28",
+                                "offline": 2,
+                                "health_percentage": 93.33,
+                                "managed": true,
+                                "is_disabled": false,
+                                "last_polled_at": "2026-12-27 15:00:00",
+                                "poll_age_seconds": 120
+                        }
+                ],
+                "summary": {
+                        "total_onu": 30,
+                        "online": 28,
+                        "offline": 2,
+                        "health_percentage": 93.33,
+                        "health_status": "good"
+                }
+        },
+        "status": "success",
+        "error_type": "",
+        "message": "OLT health summary fetched successfully."
+}
       '''
     }
   }
 }
+

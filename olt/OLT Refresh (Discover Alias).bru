@@ -1,0 +1,299 @@
+meta {
+  name: OLT Refresh (Discover Alias)
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{base_url}}/monitor/olts/{{olt_id}}/refresh
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+{}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # Discover / Refresh OLT
+
+  Polls now: PONs (no colon) + ONUs (colon rows under PONs) + vendor walk. Disabled OLT is 409 disabled; no saved credentials is 409 not_managed. Failure keeps last data stale, rows are never deleted by polling. Vendor RX profile verified=false until walk verification.
+}
+
+example {
+  name: success-fictional
+  
+  request: {
+    url: {{base_url}}/monitor/olts/11/refresh
+    method: POST
+    mode: json
+    headers: {
+      Content-Type: application/json
+    }
+  
+    body:json: '''
+{}
+    '''
+  }
+  
+  response: {
+    headers: {
+      content-type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+{
+        "success": true,
+        "message": "Discovery completed.",
+        "data": {
+                "discovery": {
+                        "status": "success",
+                        "managed": true,
+                        "is_disabled": false,
+                        "pending_discovery": false,
+                        "last_at": "2026-12-27T15:00:00+06:00",
+                        "last_polled_at": "2026-12-27 15:00:00",
+                        "poll_age_seconds": 120,
+                        "poll_status": "success",
+                        "error": null,
+                        "counts": {
+                                "pons": 1,
+                                "onus_total": 30,
+                                "onus_online": 28,
+                                "onus_offline": 2
+                        }
+                },
+                "checks": [
+                        {
+                                "key": "olt_reachable",
+                                "label": "OLT reachable",
+                                "status": "pass",
+                                "message": "OLT answered at 192.0.2.11",
+                                "count": null,
+                                "reason": null
+                        },
+                        {
+                                "key": "snmp_read",
+                                "label": "SNMP read",
+                                "status": "pass",
+                                "message": "SNMP read succeeded",
+                                "count": null,
+                                "reason": null
+                        },
+                        {
+                                "key": "pons_discovered",
+                                "label": "PONs discovered",
+                                "status": "pass",
+                                "message": "1 PON discovered",
+                                "count": 1,
+                                "reason": null
+                        },
+                        {
+                                "key": "pon_class_match",
+                                "label": "PON class matches",
+                                "status": "pass",
+                                "message": "Discovered PON class matches epon",
+                                "count": null,
+                                "reason": null
+                        },
+                        {
+                                "key": "cli_login",
+                                "label": "CLI reachable",
+                                "status": "pass",
+                                "message": "CLI port reachable",
+                                "count": null,
+                                "reason": null
+                        },
+                        {
+                                "key": "duplicate_olt",
+                                "label": "No duplicate OLT",
+                                "status": "pass",
+                                "message": "No OLT with this management IP in this zone",
+                                "count": null,
+                                "reason": null
+                        }
+                ],
+                "discovered": {
+                        "pons": [
+                                {
+                                        "name": "epon0/1",
+                                        "port_name": "epon0/1",
+                                        "technology": "epon",
+                                        "status": "up",
+                                        "port_number": 1
+                                }
+                        ],
+                        "pons_total": 1,
+                        "pons_online": 1,
+                        "onus": [],
+                        "onus_total": null,
+                        "onus_online": null,
+                        "onus_offline": null,
+                        "onus_unknown": null,
+                        "onu_discovery": {
+                                "status": "unknown",
+                                "profile": null,
+                                "verified": false,
+                                "reason": "vendor_profile_not_configured",
+                                "message": "No vendor ONU profile matches this OLT yet. ONU counts are unknown, not zero."
+                        }
+                },
+                "warnings": [],
+                "olt": {
+                        "id": 11,
+                        "name": "Example OLT A",
+                        "zone_id": 5,
+                        "management_ip": "192.0.2.11",
+                        "location": "Example POP",
+                        "managed": true,
+                        "is_disabled": false,
+                        "device": {
+                                "id": 11,
+                                "zone_id": 5,
+                                "name": "Example OLT A",
+                                "device_type": "olt",
+                                "vendor": null,
+                                "model": null,
+                                "management_ip": "192.0.2.11",
+                                "location": "Example POP",
+                                "status": "active"
+                        },
+                        "olt": {
+                                "pon_class": "epon",
+                                "snmp_version": "v2c",
+                                "snmp_community_set": true,
+                                "snmp_port": 161,
+                                "snmp_username": null,
+                                "snmp_v3_username": null,
+                                "snmp_v3_security_level": null,
+                                "snmp_auth_protocol": null,
+                                "snmp_v3_auth_protocol": null,
+                                "snmp_auth_password_set": false,
+                                "snmp_v3_auth_password_set": false,
+                                "snmp_privacy_protocol": null,
+                                "snmp_v3_priv_protocol": null,
+                                "snmp_privacy_password_set": false,
+                                "snmp_v3_priv_password_set": false,
+                                "cli_protocol": "ssh",
+                                "cli_port": 22,
+                                "cli_username": "example",
+                                "cli_password_set": true
+                        },
+                        "summary": {
+                                "pons_total": 1,
+                                "onus_total": 30,
+                                "onus_online": 28,
+                                "onus_offline": 2
+                        },
+                        "discovery": {
+                                "status": "success",
+                                "managed": true,
+                                "is_disabled": false,
+                                "pending_discovery": false,
+                                "last_at": "2026-12-27T15:00:00+06:00",
+                                "last_polled_at": "2026-12-27 15:00:00",
+                                "poll_age_seconds": 120,
+                                "poll_status": "success",
+                                "error": null,
+                                "counts": {
+                                        "pons": 1,
+                                        "onus_total": 30,
+                                        "onus_online": 28,
+                                        "onus_offline": 2
+                                }
+                        },
+                        "pons": [
+                                {
+                                        "id": 1,
+                                        "name": "epon0/1",
+                                        "port_name": "epon0/1",
+                                        "pon_name": "epon0/1",
+                                        "pon_index": 1,
+                                        "status": "up",
+                                        "last_polled_at": "2026-12-27 15:00:00"
+                                }
+                        ]
+                }
+        }
+}
+      '''
+    }
+  }
+}
+
+example {
+  name: disabled-409
+  
+  request: {
+    url: {{base_url}}/monitor/olts/11/refresh
+    method: POST
+    mode: json
+    headers: {
+      Content-Type: application/json
+    }
+  
+    body:json: '''
+{}
+    '''
+  }
+  
+  response: {
+    headers: {
+      content-type: application/json
+    }
+  
+    status: {
+      code: 409
+      text: Conflict
+    }
+  
+    body: {
+      type: json
+      content: '''
+{
+        "success": false,
+        "message": "This OLT is disabled. Enable it before discovering.",
+        "error_type": "disabled",
+        "data": {
+                "status": "success",
+                "managed": true,
+                "is_disabled": false,
+                "pending_discovery": false,
+                "last_at": "2026-12-27T15:00:00+06:00",
+                "last_polled_at": "2026-12-27 15:00:00",
+                "poll_age_seconds": 120,
+                "poll_status": "success",
+                "error": null,
+                "counts": {
+                        "pons": 1,
+                        "onus_total": 30,
+                        "onus_online": 28,
+                        "onus_offline": 2
+                }
+        }
+}
+      '''
+    }
+  }
+}
+

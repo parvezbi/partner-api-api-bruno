@@ -1,0 +1,117 @@
+meta {
+  name: OLT ONU Details
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}/partner/olt/onu/details?olt_device_id={{olt_id}}&onu_id={{onu_id}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  olt_device_id: {{olt_id}}
+  onu_id: {{onu_id}}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # ONU Details
+
+  One ONU under one OLT. ONU not under that OLT, or OLT in another zone, is 404. RX/distance are string-or-null; vendor RX profile is verified=false until walk verification.
+
+  Zone scope is server-side from the partner; a sent zone_id is ignored. Another zone's OLT is 404 with no data. PON = interface_name before colon (epon0/1), ONU = colon row under it (epon0/1:11); never mixed. Missing values are null (N/A), never fake 0/Unknown. All sample data is fictional.
+}
+
+example {
+  name: success-fictional
+  
+  request: {
+    url: {{base_url}}/partner/olt/onu/details?olt_device_id=11&onu_id=501
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      content-type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+{
+        "results": {
+                "device": {
+                        "id": 11,
+                        "name": "Example OLT A",
+                        "ip": "192.0.2.11",
+                        "ip_address": "192.0.2.11",
+                        "model": null,
+                        "location": "Example POP",
+                        "status": "active",
+                        "zone": 5,
+                        "zone_id": 5,
+                        "managed": true,
+                        "is_disabled": false,
+                        "last_polled_at": "2026-12-27 15:00:00",
+                        "poll_age_seconds": 120
+                },
+                "pon_name": "epon0/1",
+                "onu": {
+                        "id": 501,
+                        "olt_device_id": 11,
+                        "olt_name": "Example OLT A",
+                        "olt_ip": "192.0.2.11",
+                        "interface_name": "epon0/1:11",
+                        "pon_name": "epon0/1",
+                        "mac_address": "AA:BB:CC:DD:EE:11",
+                        "connection_state": "Connect",
+                        "status": "online",
+                        "vendor_id": null,
+                        "model_id": null,
+                        "description_info": null,
+                        "last_up_time": "2026-12-27 10:00:00",
+                        "last_down_time": null,
+                        "updated_at": "2026-12-27 15:00:00",
+                        "poll_age_seconds": 120,
+                        "detail": {
+                                "rx_power": "-21.5",
+                                "distance": "1.2",
+                                "olt_ip": "192.0.2.11",
+                                "brand": null,
+                                "ppp_name": "example-user",
+                                "user_macs": [],
+                                "user_macs_count": 0
+                        },
+                        "user_info": {
+                                "uid": 9001,
+                                "full_name": "Example Customer",
+                                "mobile_number": null
+                        },
+                        "signal_quality": "Excellent"
+                }
+        },
+        "status": "success",
+        "error_type": "",
+        "message": "ONU details fetched successfully."
+}
+      '''
+    }
+  }
+}
+

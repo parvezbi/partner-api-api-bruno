@@ -1,0 +1,116 @@
+meta {
+  name: OLT Delete
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{base_url}}/monitor/olts/{{olt_id}}/delete
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+{}
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # Delete OLT
+
+  Partner-managed OLTs only. Shared/external OLT is 409 not_managed because other systems own that row and its ONU data. Managed delete removes credentials, PONs, device and its ONU rows in one transaction.
+}
+
+example {
+  name: success-fictional
+  
+  request: {
+    url: {{base_url}}/monitor/olts/11/delete
+    method: POST
+    mode: json
+    headers: {
+      Content-Type: application/json
+    }
+  
+    body:json: '''
+{}
+    '''
+  }
+  
+  response: {
+    headers: {
+      content-type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+{
+        "success": true,
+        "message": "OLT deleted successfully.",
+        "data": {
+                "id": 11,
+                "deleted_onus": 30
+        }
+}
+      '''
+    }
+  }
+}
+
+example {
+  name: shared-olt-409
+  
+  request: {
+    url: {{base_url}}/monitor/olts/11/delete
+    method: POST
+    mode: json
+    headers: {
+      Content-Type: application/json
+    }
+  
+    body:json: '''
+{}
+    '''
+  }
+  
+  response: {
+    headers: {
+      content-type: application/json
+    }
+  
+    status: {
+      code: 409
+      text: Conflict
+    }
+  
+    body: {
+      type: json
+      content: '''
+{
+        "success": false,
+        "message": "This OLT is shared/external and cannot be deleted here. Only OLTs added through this app (with saved connection details) can be deleted.",
+        "error_type": "not_managed"
+}
+      '''
+    }
+  }
+}
+
