@@ -15,28 +15,28 @@ headers {
 }
 
 body:json {
-{
-  "device": {
-    "zone_id": "{{zone_id}}",
-    "name": "Example OLT A",
-    "device_type": "olt",
-    "management_ip": "{{olt_management_ip}}",
-    "location": "Example POP"
-  },
-  "olt": {
-    "pon_class": "epon",
-    "snmp_version": "v2c",
-    "snmp_community": "{{snmp_community}}",
-    "snmp_port": 161,
-    "cli_protocol": "ssh",
-    "cli_port": 22,
-    "cli_username": "{{cli_username}}",
-    "cli_password": "{{cli_password}}"
-  },
-  "discovery": {
-    "save_mode": "normal"
+  {
+    "device": {
+      "zone_id": "{{zone_id}}",
+      "name": "Example OLT A",
+      "device_type": "olt",
+      "management_ip": "{{olt_management_ip}}",
+      "location": "Example POP"
+    },
+    "olt": {
+      "pon_class": "epon",
+      "snmp_version": "v2c",
+      "snmp_community": "{{snmp_community}}",
+      "snmp_port": 161,
+      "cli_protocol": "ssh",
+      "cli_port": 22,
+      "cli_username": "{{cli_username}}",
+      "cli_password": "{{cli_password}}"
+    },
+    "discovery": {
+      "save_mode": "normal"
+    }
   }
-}
 }
 
 auth:bearer {
@@ -65,30 +65,30 @@ example {
       Content-Type: application/json
     }
   
-    body:json: '''
-{
-      "device": {
-            "zone_id": "{{zone_id}}",
-            "name": "Example OLT A",
-            "device_type": "olt",
-            "management_ip": "{{olt_management_ip}}",
-            "location": "Example POP"
-      },
-      "olt": {
-            "pon_class": "epon",
-            "snmp_version": "v2c",
-            "snmp_community": "{{snmp_community}}",
-            "snmp_port": 161,
-            "cli_protocol": "ssh",
-            "cli_port": 22,
-            "cli_username": "{{cli_username}}",
-            "cli_password": "{{cli_password}}"
-      },
-      "discovery": {
-            "save_mode": "normal"
+    body:json: {
+      {
+        "device": {
+          "zone_id": "{{zone_id}}",
+          "name": "Example OLT A",
+          "device_type": "olt",
+          "management_ip": "{{olt_management_ip}}",
+          "location": "Example POP"
+        },
+        "olt": {
+          "pon_class": "epon",
+          "snmp_version": "v2c",
+          "snmp_community": "{{snmp_community}}",
+          "snmp_port": 161,
+          "cli_protocol": "ssh",
+          "cli_port": 22,
+          "cli_username": "{{cli_username}}",
+          "cli_password": "{{cli_password}}"
+        },
+        "discovery": {
+          "save_mode": "normal"
+        }
       }
-}
-    '''
+    }
   }
   
   response: {
@@ -104,86 +104,86 @@ example {
     body: {
       type: json
       content: '''
-{
-        "success": true,
-        "message": "OLT created successfully.",
-        "data": {
-                "id": 11,
-                "name": "Example OLT A",
-                "zone_id": 5,
-                "management_ip": "192.0.2.11",
-                "location": "Example POP",
-                "managed": true,
-                "is_disabled": false,
-                "device": {
-                        "id": 11,
-                        "zone_id": 5,
-                        "name": "Example OLT A",
-                        "device_type": "olt",
-                        "vendor": null,
-                        "model": null,
-                        "management_ip": "192.0.2.11",
-                        "location": "Example POP",
-                        "status": "active"
-                },
-                "olt": {
-                        "pon_class": "epon",
-                        "snmp_version": "v2c",
-                        "snmp_community_set": true,
-                        "snmp_port": 161,
-                        "snmp_username": null,
-                        "snmp_v3_username": null,
-                        "snmp_v3_security_level": null,
-                        "snmp_auth_protocol": null,
-                        "snmp_v3_auth_protocol": null,
-                        "snmp_auth_password_set": false,
-                        "snmp_v3_auth_password_set": false,
-                        "snmp_privacy_protocol": null,
-                        "snmp_v3_priv_protocol": null,
-                        "snmp_privacy_password_set": false,
-                        "snmp_v3_priv_password_set": false,
-                        "cli_protocol": "ssh",
-                        "cli_port": 22,
-                        "cli_username": "example",
-                        "cli_password_set": true
-                },
-                "summary": {
-                        "pons_total": 1,
-                        "onus_total": 30,
-                        "onus_online": 28,
-                        "onus_offline": 2
-                },
-                "discovery": {
-                        "status": "success",
-                        "managed": true,
-                        "is_disabled": false,
-                        "pending_discovery": false,
-                        "last_at": "2026-12-27T15:00:00+06:00",
-                        "last_polled_at": "2026-12-27 15:00:00",
-                        "poll_age_seconds": 120,
-                        "poll_status": "success",
-                        "error": null,
-                        "counts": {
-                                "pons": 1,
-                                "onus_total": 30,
-                                "onus_online": 28,
-                                "onus_offline": 2
-                        }
-                },
-                "pons": [
-                        {
-                                "id": 1,
-                                "name": "epon0/1",
-                                "port_name": "epon0/1",
-                                "pon_name": "epon0/1",
-                                "pon_index": 1,
-                                "status": "up",
-                                "last_polled_at": "2026-12-27 15:00:00"
-                        }
-                ],
-                "save_mode": "normal"
+        {
+          "success": true,
+          "message": "OLT created successfully.",
+          "data": {
+            "id": 11,
+            "name": "Example OLT A",
+            "zone_id": 5,
+            "management_ip": "192.0.2.11",
+            "location": "Example POP",
+            "managed": true,
+            "is_disabled": false,
+            "device": {
+              "id": 11,
+              "zone_id": 5,
+              "name": "Example OLT A",
+              "device_type": "olt",
+              "vendor": null,
+              "model": null,
+              "management_ip": "192.0.2.11",
+              "location": "Example POP",
+              "status": "active"
+            },
+            "olt": {
+              "pon_class": "epon",
+              "snmp_version": "v2c",
+              "snmp_community_set": true,
+              "snmp_port": 161,
+              "snmp_username": null,
+              "snmp_v3_username": null,
+              "snmp_v3_security_level": null,
+              "snmp_auth_protocol": null,
+              "snmp_v3_auth_protocol": null,
+              "snmp_auth_password_set": false,
+              "snmp_v3_auth_password_set": false,
+              "snmp_privacy_protocol": null,
+              "snmp_v3_priv_protocol": null,
+              "snmp_privacy_password_set": false,
+              "snmp_v3_priv_password_set": false,
+              "cli_protocol": "ssh",
+              "cli_port": 22,
+              "cli_username": "example",
+              "cli_password_set": true
+            },
+            "summary": {
+              "pons_total": 1,
+              "onus_total": 30,
+              "onus_online": 28,
+              "onus_offline": 2
+            },
+            "discovery": {
+              "status": "success",
+              "managed": true,
+              "is_disabled": false,
+              "pending_discovery": false,
+              "last_at": "2026-12-27T15:00:00+06:00",
+              "last_polled_at": "2026-12-27 15:00:00",
+              "poll_age_seconds": 120,
+              "poll_status": "success",
+              "error": null,
+              "counts": {
+                "pons": 1,
+                "onus_total": 30,
+                "onus_online": 28,
+                "onus_offline": 2
+              }
+            },
+            "pons": [
+              {
+                "id": 1,
+                "name": "epon0/1",
+                "port_name": "epon0/1",
+                "pon_name": "epon0/1",
+                "pon_index": 1,
+                "status": "up",
+                "last_polled_at": "2026-12-27 15:00:00"
+              }
+            ],
+            "save_mode": "normal"
+          }
         }
-}
       '''
     }
   }
@@ -200,30 +200,30 @@ example {
       Content-Type: application/json
     }
   
-    body:json: '''
-{
-      "device": {
-            "zone_id": "{{zone_id}}",
-            "name": "Example OLT A",
-            "device_type": "olt",
-            "management_ip": "{{olt_management_ip}}",
-            "location": "Example POP"
-      },
-      "olt": {
-            "pon_class": "epon",
-            "snmp_version": "v2c",
-            "snmp_community": "{{snmp_community}}",
-            "snmp_port": 161,
-            "cli_protocol": "ssh",
-            "cli_port": 22,
-            "cli_username": "{{cli_username}}",
-            "cli_password": "{{cli_password}}"
-      },
-      "discovery": {
-            "save_mode": "pending"
+    body:json: {
+      {
+        "device": {
+          "zone_id": "{{zone_id}}",
+          "name": "Example OLT A",
+          "device_type": "olt",
+          "management_ip": "{{olt_management_ip}}",
+          "location": "Example POP"
+        },
+        "olt": {
+          "pon_class": "epon",
+          "snmp_version": "v2c",
+          "snmp_community": "{{snmp_community}}",
+          "snmp_port": 161,
+          "cli_protocol": "ssh",
+          "cli_port": 22,
+          "cli_username": "{{cli_username}}",
+          "cli_password": "{{cli_password}}"
+        },
+        "discovery": {
+          "save_mode": "pending"
+        }
       }
-}
-    '''
+    }
   }
   
   response: {
@@ -239,86 +239,86 @@ example {
     body: {
       type: json
       content: '''
-{
-        "success": true,
-        "message": "OLT saved as pending discovery. Poller will retry.",
-        "data": {
-                "id": 11,
-                "name": "Example OLT A",
-                "zone_id": 5,
-                "management_ip": "192.0.2.11",
-                "location": "Example POP",
-                "managed": true,
-                "is_disabled": false,
-                "device": {
-                        "id": 11,
-                        "zone_id": 5,
-                        "name": "Example OLT A",
-                        "device_type": "olt",
-                        "vendor": null,
-                        "model": null,
-                        "management_ip": "192.0.2.11",
-                        "location": "Example POP",
-                        "status": "active"
-                },
-                "olt": {
-                        "pon_class": "epon",
-                        "snmp_version": "v2c",
-                        "snmp_community_set": true,
-                        "snmp_port": 161,
-                        "snmp_username": null,
-                        "snmp_v3_username": null,
-                        "snmp_v3_security_level": null,
-                        "snmp_auth_protocol": null,
-                        "snmp_v3_auth_protocol": null,
-                        "snmp_auth_password_set": false,
-                        "snmp_v3_auth_password_set": false,
-                        "snmp_privacy_protocol": null,
-                        "snmp_v3_priv_protocol": null,
-                        "snmp_privacy_password_set": false,
-                        "snmp_v3_priv_password_set": false,
-                        "cli_protocol": "ssh",
-                        "cli_port": 22,
-                        "cli_username": "example",
-                        "cli_password_set": true
-                },
-                "summary": {
-                        "pons_total": 1,
-                        "onus_total": 30,
-                        "onus_online": 28,
-                        "onus_offline": 2
-                },
-                "discovery": {
-                        "status": "pending",
-                        "managed": true,
-                        "is_disabled": false,
-                        "pending_discovery": true,
-                        "last_at": "2026-12-27T15:00:00+06:00",
-                        "last_polled_at": "2026-12-27 15:00:00",
-                        "poll_age_seconds": 120,
-                        "poll_status": "success",
-                        "error": null,
-                        "counts": {
-                                "pons": 1,
-                                "onus_total": 30,
-                                "onus_online": 28,
-                                "onus_offline": 2
-                        }
-                },
-                "pons": [
-                        {
-                                "id": 1,
-                                "name": "epon0/1",
-                                "port_name": "epon0/1",
-                                "pon_name": "epon0/1",
-                                "pon_index": 1,
-                                "status": "up",
-                                "last_polled_at": "2026-12-27 15:00:00"
-                        }
-                ],
-                "save_mode": "pending"
+        {
+          "success": true,
+          "message": "OLT saved as pending discovery. Poller will retry.",
+          "data": {
+            "id": 11,
+            "name": "Example OLT A",
+            "zone_id": 5,
+            "management_ip": "192.0.2.11",
+            "location": "Example POP",
+            "managed": true,
+            "is_disabled": false,
+            "device": {
+              "id": 11,
+              "zone_id": 5,
+              "name": "Example OLT A",
+              "device_type": "olt",
+              "vendor": null,
+              "model": null,
+              "management_ip": "192.0.2.11",
+              "location": "Example POP",
+              "status": "active"
+            },
+            "olt": {
+              "pon_class": "epon",
+              "snmp_version": "v2c",
+              "snmp_community_set": true,
+              "snmp_port": 161,
+              "snmp_username": null,
+              "snmp_v3_username": null,
+              "snmp_v3_security_level": null,
+              "snmp_auth_protocol": null,
+              "snmp_v3_auth_protocol": null,
+              "snmp_auth_password_set": false,
+              "snmp_v3_auth_password_set": false,
+              "snmp_privacy_protocol": null,
+              "snmp_v3_priv_protocol": null,
+              "snmp_privacy_password_set": false,
+              "snmp_v3_priv_password_set": false,
+              "cli_protocol": "ssh",
+              "cli_port": 22,
+              "cli_username": "example",
+              "cli_password_set": true
+            },
+            "summary": {
+              "pons_total": 1,
+              "onus_total": 30,
+              "onus_online": 28,
+              "onus_offline": 2
+            },
+            "discovery": {
+              "status": "pending",
+              "managed": true,
+              "is_disabled": false,
+              "pending_discovery": true,
+              "last_at": "2026-12-27T15:00:00+06:00",
+              "last_polled_at": "2026-12-27 15:00:00",
+              "poll_age_seconds": 120,
+              "poll_status": "success",
+              "error": null,
+              "counts": {
+                "pons": 1,
+                "onus_total": 30,
+                "onus_online": 28,
+                "onus_offline": 2
+              }
+            },
+            "pons": [
+              {
+                "id": 1,
+                "name": "epon0/1",
+                "port_name": "epon0/1",
+                "pon_name": "epon0/1",
+                "pon_index": 1,
+                "status": "up",
+                "last_polled_at": "2026-12-27 15:00:00"
+              }
+            ],
+            "save_mode": "pending"
+          }
         }
-}
       '''
     }
   }
@@ -335,30 +335,30 @@ example {
       Content-Type: application/json
     }
   
-    body:json: '''
-{
-      "device": {
-            "zone_id": "{{zone_id}}",
-            "name": "Example OLT A",
-            "device_type": "olt",
-            "management_ip": "{{olt_management_ip}}",
-            "location": "Example POP"
-      },
-      "olt": {
-            "pon_class": "epon",
-            "snmp_version": "v2c",
-            "snmp_community": "{{snmp_community}}",
-            "snmp_port": 161,
-            "cli_protocol": "ssh",
-            "cli_port": 22,
-            "cli_username": "{{cli_username}}",
-            "cli_password": "{{cli_password}}"
-      },
-      "discovery": {
-            "save_mode": "normal"
+    body:json: {
+      {
+        "device": {
+          "zone_id": "{{zone_id}}",
+          "name": "Example OLT A",
+          "device_type": "olt",
+          "management_ip": "{{olt_management_ip}}",
+          "location": "Example POP"
+        },
+        "olt": {
+          "pon_class": "epon",
+          "snmp_version": "v2c",
+          "snmp_community": "{{snmp_community}}",
+          "snmp_port": 161,
+          "cli_protocol": "ssh",
+          "cli_port": 22,
+          "cli_username": "{{cli_username}}",
+          "cli_password": "{{cli_password}}"
+        },
+        "discovery": {
+          "save_mode": "normal"
+        }
       }
-}
-    '''
+    }
   }
   
   response: {
@@ -374,15 +374,15 @@ example {
     body: {
       type: json
       content: '''
-{
-        "success": false,
-        "message": "Validation failed",
-        "errors": {
-                "device.management_ip": [
-                        "An OLT with this management IP already exists in this zone. Edit that OLT instead."
-                ]
+        {
+          "success": false,
+          "message": "Validation failed",
+          "errors": {
+            "device.management_ip": [
+              "An OLT with this management IP already exists in this zone. Edit that OLT instead."
+            ]
+          }
         }
-}
       '''
     }
   }
@@ -399,30 +399,30 @@ example {
       Content-Type: application/json
     }
   
-    body:json: '''
-{
-      "device": {
-            "zone_id": "{{zone_id}}",
-            "name": "Example OLT A",
-            "device_type": "olt",
-            "management_ip": "{{olt_management_ip}}",
-            "location": "Example POP"
-      },
-      "olt": {
-            "pon_class": "epon",
-            "snmp_version": "v2c",
-            "snmp_community": "{{snmp_community}}",
-            "snmp_port": 161,
-            "cli_protocol": "ssh",
-            "cli_port": 22,
-            "cli_username": "{{cli_username}}",
-            "cli_password": "{{cli_password}}"
-      },
-      "discovery": {
-            "save_mode": "normal"
+    body:json: {
+      {
+        "device": {
+          "zone_id": "{{zone_id}}",
+          "name": "Example OLT A",
+          "device_type": "olt",
+          "management_ip": "{{olt_management_ip}}",
+          "location": "Example POP"
+        },
+        "olt": {
+          "pon_class": "epon",
+          "snmp_version": "v2c",
+          "snmp_community": "{{snmp_community}}",
+          "snmp_port": 161,
+          "cli_protocol": "ssh",
+          "cli_port": 22,
+          "cli_username": "{{cli_username}}",
+          "cli_password": "{{cli_password}}"
+        },
+        "discovery": {
+          "save_mode": "normal"
+        }
       }
-}
-    '''
+    }
   }
   
   response: {
@@ -438,11 +438,11 @@ example {
     body: {
       type: json
       content: '''
-{
-        "success": false,
-        "message": "OLT manage tables are not migrated yet. Run migration 2026_12_27_150000_create_partner_olt_manage_tables on the server.",
-        "error_type": "migration_pending"
-}
+        {
+          "success": false,
+          "message": "OLT manage tables are not migrated yet. Run migration 2026_12_27_150000_create_partner_olt_manage_tables on the server.",
+          "error_type": "migration_pending"
+        }
       '''
     }
   }

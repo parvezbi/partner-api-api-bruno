@@ -53,68 +53,68 @@ example {
     body: {
       type: json
       content: '''
-{
-        "results": {
-                "device": {
-                        "id": 11,
-                        "name": "Example OLT A",
-                        "ip": "192.0.2.11",
-                        "ip_address": "192.0.2.11",
-                        "model": null,
-                        "location": "Example POP",
-                        "status": "active",
-                        "zone": 5,
-                        "zone_id": 5,
-                        "managed": true,
-                        "is_disabled": false,
-                        "last_polled_at": "2026-12-27 15:00:00",
-                        "poll_age_seconds": 120
+        {
+          "results": {
+            "device": {
+              "id": 11,
+              "name": "Example OLT A",
+              "ip": "192.0.2.11",
+              "ip_address": "192.0.2.11",
+              "model": null,
+              "location": "Example POP",
+              "status": "active",
+              "zone": 5,
+              "zone_id": 5,
+              "managed": true,
+              "is_disabled": false,
+              "last_polled_at": "2026-12-27 15:00:00",
+              "poll_age_seconds": 120
+            },
+            "onus": [
+              {
+                "id": 501,
+                "olt_device_id": 11,
+                "olt_name": "Example OLT A",
+                "olt_ip": "192.0.2.11",
+                "interface_name": "epon0/1:11",
+                "pon_name": "epon0/1",
+                "mac_address": "AA:BB:CC:DD:EE:11",
+                "connection_state": "Connect",
+                "status": "online",
+                "vendor_id": null,
+                "model_id": null,
+                "description_info": null,
+                "last_up_time": "2026-12-27 10:00:00",
+                "last_down_time": null,
+                "updated_at": "2026-12-27 15:00:00",
+                "poll_age_seconds": 120,
+                "detail": {
+                  "rx_power": "-21.5",
+                  "distance": "1.2",
+                  "olt_ip": "192.0.2.11",
+                  "brand": null,
+                  "ppp_name": "example-user",
+                  "user_macs": [],
+                  "user_macs_count": 0
                 },
-                "onus": [
-                        {
-                                "id": 501,
-                                "olt_device_id": 11,
-                                "olt_name": "Example OLT A",
-                                "olt_ip": "192.0.2.11",
-                                "interface_name": "epon0/1:11",
-                                "pon_name": "epon0/1",
-                                "mac_address": "AA:BB:CC:DD:EE:11",
-                                "connection_state": "Connect",
-                                "status": "online",
-                                "vendor_id": null,
-                                "model_id": null,
-                                "description_info": null,
-                                "last_up_time": "2026-12-27 10:00:00",
-                                "last_down_time": null,
-                                "updated_at": "2026-12-27 15:00:00",
-                                "poll_age_seconds": 120,
-                                "detail": {
-                                        "rx_power": "-21.5",
-                                        "distance": "1.2",
-                                        "olt_ip": "192.0.2.11",
-                                        "brand": null,
-                                        "ppp_name": "example-user",
-                                        "user_macs": [],
-                                        "user_macs_count": 0
-                                },
-                                "user_info": {
-                                        "uid": 9001,
-                                        "full_name": "Example Customer",
-                                        "mobile_number": null
-                                },
-                                "signal_quality": "Excellent"
-                        }
-                ],
-                "summary": {
-                        "total_onu": 30,
-                        "online": 28,
-                        "offline": 2
-                }
-        },
-        "status": "success",
-        "error_type": "",
-        "message": "Device ONUs fetched successfully."
-}
+                "user_info": {
+                  "uid": 9001,
+                  "full_name": "Example Customer",
+                  "mobile_number": null
+                },
+                "signal_quality": "Excellent"
+              }
+            ],
+            "summary": {
+              "total_onu": 30,
+              "online": 28,
+              "offline": 2
+            }
+          },
+          "status": "success",
+          "error_type": "",
+          "message": "Device ONUs fetched successfully."
+        }
       '''
     }
   }
@@ -142,12 +142,12 @@ example {
     body: {
       type: json
       content: '''
-{
-        "results": null,
-        "status": "error",
-        "error_type": "not_found",
-        "message": "OLT device not found."
-}
+        {
+          "results": null,
+          "status": "error",
+          "error_type": "not_found",
+          "message": "OLT device not found."
+        }
       '''
     }
   }

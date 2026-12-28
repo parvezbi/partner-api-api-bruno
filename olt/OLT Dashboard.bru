@@ -49,65 +49,65 @@ example {
     body: {
       type: json
       content: '''
-{
-        "results": {
-                "network_health": {
-                        "total_onu": 30,
-                        "online": 28,
-                        "offline": 2,
-                        "health_percentage": 93.33,
-                        "status": "good"
+        {
+          "results": {
+            "network_health": {
+              "total_onu": 30,
+              "online": 28,
+              "offline": 2,
+              "health_percentage": 93.33,
+              "status": "good"
+            },
+            "olt_devices": [
+              {
+                "id": 11,
+                "name": "Example OLT A",
+                "ip_address": "192.0.2.11",
+                "model": null,
+                "status": "active",
+                "total_onu": 30,
+                "online": 28,
+                "offline": 2,
+                "health_percentage": 93.33,
+                "health_status": "good",
+                "pon_ports": {
+                  "used": 1,
+                  "total": 8,
+                  "free": 7
                 },
-                "olt_devices": [
-                        {
-                                "id": 11,
-                                "name": "Example OLT A",
-                                "ip_address": "192.0.2.11",
-                                "model": null,
-                                "status": "active",
-                                "total_onu": 30,
-                                "online": 28,
-                                "offline": 2,
-                                "health_percentage": 93.33,
-                                "health_status": "good",
-                                "pon_ports": {
-                                        "used": 1,
-                                        "total": 8,
-                                        "free": 7
-                                },
-                                "pon_port_list": [
-                                        "1"
-                                ],
-                                "managed": true,
-                                "is_disabled": false,
-                                "last_polled_at": "2026-12-27 15:00:00",
-                                "poll_age_seconds": 120
-                        }
+                "pon_port_list": [
+                  "1"
                 ],
-                "total_counts": {
-                        "total_onu": 30,
-                        "online": 28,
-                        "offline": 2,
-                        "online_percentage": 93.33,
-                        "offline_percentage": 6.67
-                },
-                "live_traffic": {
-                        "download_mbps": 10.5,
-                        "upload_mbps": 2.5,
-                        "total_mbps": 13.0,
-                        "active_users": 28,
-                        "total_users": 30,
-                        "status": "active"
-                },
-                "traffic_graph": {
-                        "data": []
-                },
-                "uptime": null
-        },
-        "status": "success",
-        "error_type": "",
-        "message": "OLT dashboard fetched successfully."
-}
+                "managed": true,
+                "is_disabled": false,
+                "last_polled_at": "2026-12-27 15:00:00",
+                "poll_age_seconds": 120
+              }
+            ],
+            "total_counts": {
+              "total_onu": 30,
+              "online": 28,
+              "offline": 2,
+              "online_percentage": 93.33,
+              "offline_percentage": 6.67
+            },
+            "live_traffic": {
+              "download_mbps": 10.5,
+              "upload_mbps": 2.5,
+              "total_mbps": 13.0,
+              "active_users": 28,
+              "total_users": 30,
+              "status": "active"
+            },
+            "traffic_graph": {
+              "data": []
+            },
+            "uptime": null
+          },
+          "status": "success",
+          "error_type": "",
+          "message": "OLT dashboard fetched successfully."
+        }
       '''
     }
   }

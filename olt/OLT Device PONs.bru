@@ -53,49 +53,49 @@ example {
     body: {
       type: json
       content: '''
-{
-        "results": {
-                "device": {
-                        "id": 11,
-                        "name": "Example OLT A",
-                        "ip": "192.0.2.11",
-                        "ip_address": "192.0.2.11",
-                        "model": null,
-                        "location": "Example POP",
-                        "status": "active",
-                        "zone": 5,
-                        "zone_id": 5,
-                        "managed": true,
-                        "is_disabled": false,
-                        "last_polled_at": "2026-12-27 15:00:00",
-                        "poll_age_seconds": 120
-                },
-                "pons": [
-                        {
-                                "pon_name": "epon0/1",
-                                "pon_index": 1,
-                                "source": "discovered",
-                                "status": "up",
-                                "total_onu": 30,
-                                "online": 28,
-                                "offline": 2,
-                                "health_percentage": 93.33,
-                                "last_polled_at": "2026-12-27 15:00:00",
-                                "poll_age_seconds": 120
-                        }
-                ],
-                "summary": {
-                        "total_pons": 1,
-                        "used_ports": 1,
-                        "total_ports": 8,
-                        "free_ports": 7
-                },
-                "total_ports_source": "trans_pop_output_device_infos"
-        },
-        "status": "success",
-        "error_type": "",
-        "message": "PON list fetched successfully."
-}
+        {
+          "results": {
+            "device": {
+              "id": 11,
+              "name": "Example OLT A",
+              "ip": "192.0.2.11",
+              "ip_address": "192.0.2.11",
+              "model": null,
+              "location": "Example POP",
+              "status": "active",
+              "zone": 5,
+              "zone_id": 5,
+              "managed": true,
+              "is_disabled": false,
+              "last_polled_at": "2026-12-27 15:00:00",
+              "poll_age_seconds": 120
+            },
+            "pons": [
+              {
+                "pon_name": "epon0/1",
+                "pon_index": 1,
+                "source": "discovered",
+                "status": "up",
+                "total_onu": 30,
+                "online": 28,
+                "offline": 2,
+                "health_percentage": 93.33,
+                "last_polled_at": "2026-12-27 15:00:00",
+                "poll_age_seconds": 120
+              }
+            ],
+            "summary": {
+              "total_pons": 1,
+              "used_ports": 1,
+              "total_ports": 8,
+              "free_ports": 7
+            },
+            "total_ports_source": "trans_pop_output_device_infos"
+          },
+          "status": "success",
+          "error_type": "",
+          "message": "PON list fetched successfully."
+        }
       '''
     }
   }
